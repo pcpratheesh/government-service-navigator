@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "name": "Government Service Navigator",
+  "description": "Multi-agent system for government service assistance",
+  "agents": [
+    {
+      "id": "eligibility_agent",
+      "name": "EligibilityAgent",
+      "description": "Determines eligibility for government services",
+      "capabilities": ["eligibility_check", "service_qualification"],
+      "endpoints": {
+        "check_eligibility": "/api/check-eligibility"
+      }
+    },
+    {
+      "id": "form_guide_agent", 
+      "name": "FormGuideAgent",
+      "description": "Provides form completion guidance",
+      "capabilities": ["form_analysis", "field_extraction", "completion_guidance"],
+      "endpoints": {
+        "analyze_form": "/api/form-guidance"
+      }
+    },
+    {
+      "id": "document_checklist_agent",
+      "name": "DocumentChecklistAgent", 
+      "description": "Creates document checklists for services",
+      "capabilities": ["document_requirements", "checklist_generation", "validation"],
+      "endpoints": {
+        "create_checklist": "/api/document-checklist"
+      }
+    },
+    {
+      "id": "local_office_finder_agent",
+      "name": "LocalOfficeFinderAgent",
+      "description": "Finds local government offices",
+      "capabilities": ["office_search", "location_services", "contact_info"],
+      "endpoints": {
+        "find_offices": "/api/find-offices"
+      }
+    },
+    {
+      "id": "deadline_reminder_agent",
+      "name": "DeadlineReminderAgent",
+      "description": "Manages deadline reminders",
+      "capabilities": ["reminder_scheduling", "notification_management", "long_running_operations"],
+      "endpoints": {
+        "set_reminder": "/api/set-reminder",
+        "list_reminders": "/api/reminders",
+        "cancel_reminder": "/api/reminders/{id}"
+      }
+    },
+    {
+      "id": "document_extraction_agent",
+      "name": "DocumentExtractionAgent",
+      "description": "Extracts information from PDF documents",
+      "capabilities": ["pdf_processing", "text_extraction", "data_structuring"],
+      "endpoints": {
+        "extract_document": "/api/extract-document"
+      }
+    }
+  ],
+  "orchestrator": {
+    "id": "agent_orchestrator",
+    "name": "AgentOrchestrator",
+    "description": "Coordinates multiple agents for comprehensive service assistance",
+    "capabilities": ["multi_agent_coordination", "session_management", "workflow_orchestration"]
+  },
+  "tools": [
+    {
+      "id": "pdf_extraction_tool",
+      "name": "PDFExtractionTool",
+      "description": "Extracts text from PDF documents"
+    },
+    {
+      "id": "search_tool", 
+      "name": "SearchTool",
+      "description": "Searches government offices and services"
+    },
+    {
+      "id": "government_api_tool",
+      "name": "GovernmentAPITool", 
+      "description": "Interfaces with government APIs"
+    }
+  ],
+  "memory": {
+    "type": "InMemorySessionService",
+    "description": "Session-based memory management"
+  },
+  "protocols": {
+    "a2a_version": "1.0",
+    "communication": "REST API",
+    "data_format": "JSON"
+  }
+}

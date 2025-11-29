@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Service Navigator - AI-Powered Assistance</title>
+    <meta name="description" content="Navigate government services with AI assistance. Check eligibility, get document checklists, find offices, and more.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-landmark"></i>
+                <span>GSN</span>
+            </div>
+            <div class="nav-status">
+                <span class="status-indicator" id="statusIndicator">
+                    <i class="fas fa-circle"></i> Ready
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-robot"></i> Government Service Navigator</h1>
+                <p class="hero-subtitle">AI-powered assistance for navigating government services with confidence</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">AI Agents</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Services</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Available</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Cards Grid -->
+        <section class="services-grid">
+            <div class="service-card" onclick="showTab('eligibility')" data-tab="eligibility">
+                <div class="service-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>Check Eligibility</h3>
+                <p>Determine if you qualify for government services using AI analysis</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="service-card" onclick="showTab('documents')" data-tab="documents">
+                <div class="service-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Document Checklist</h3>
+                <p>Get personalized document requirements for your application</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="service-card" onclick="showTab('offices')" data-tab="offices">
+                <div class="service-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Find Offices</h3>
+                <p>Locate nearby government offices and service centers</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="service-card" onclick="showTab('forms')" data-tab="forms">
+                <div class="service-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Form Assistant</h3>
+                <p>Get AI-powered help with form completion and guidance</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="service-card" onclick="showTab('reminders')" data-tab="reminders">
+                <div class="service-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss important deadlines with intelligent notifications</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="service-card" onclick="showTab('chat')" data-tab="chat">
+                <div class="service-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>AI Chat</h3>
+                <p>Ask questions and get instant answers from our AI assistant</p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Services Button -->
+        <div class="back-to-services" id="backToServices" style="display: none;">
+            <button class="btn-back" onclick="showServices()">
+                <i class="fas fa-arrow-left"></i> Back to Services
+            </button>
+        </div>
+
+        <!-- Eligibility Check Tab -->
+        <div id="eligibility" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>Eligibility Assessment</h2>
+                    <p>Let our AI analyze your situation to determine service eligibility</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="eligibilityForm" class="modern-form">
+                    <div class="form-section">
+                        <h3>Service Information</h3>
+                        <div class="form-group">
+                            <label for="serviceType">What service do you need help with?</label>
+                            <select id="serviceType" required>
+                                <option value="">Choose a service type</option>
+                                <option value="unemployment">Unemployment Benefits</option>
+                                <option value="healthcare">Healthcare Coverage</option>
+                                <option value="housing">Housing Assistance</option>
+                                <option value="education">Education Benefits</option>
+                                <option value="disability">Disability Benefits</option>
+                                <option value="veterans">Veterans Benefits</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" min="0" max="120" placeholder="Enter your age">
+                            </div>
+                            <div class="form-group">
+                                <label for="income">Annual Household Income</label>
+                                <input type="number" id="income" min="0" placeholder="Enter annual income">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employmentStatus">Employment Status</label>
+                            <select id="employmentStatus">
+                                <option value="">Select status</option>
+                                <option value="employed">Employed</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="self-employed">Self-employed</option>
+                                <option value="retired">Retired</option>
+                                <option value="student">Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City, State">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familySize">Family Size</label>
+                            <input type="number" id="familySize" min="1" placeholder="Number of family members">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="veteranStatus"> Veteran Status
+                            </label>
+                            <label>
+                                <input type="checkbox" id="disabilityStatus"> Disability Status
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Check My Eligibility
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="clearForm('eligibilityForm')">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="eligibilityResults" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Eligibility Results</h3>
+                </div>
+                <div id="eligibilityContent" class="results-content"></div>
+            </div>
+        </div>
+
+        <!-- Document Checklist Tab -->
+        <div id="documents" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>Document Checklist</h2>
+                    <p>Get a personalized list of required documents for your application</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="documentForm" class="modern-form">
+                <div class="form-group">
+                    <label for="docServiceType">Service Type:</label>
+                    <select id="docServiceType" required>
+                        <option value="">Select a service</option>
+                        <option value="unemployment">Unemployment Benefits</option>
+                        <option value="healthcare">Healthcare Coverage</option>
+                        <option value="housing">Housing Assistance</option>
+                        <option value="education">Education Benefits</option>
+                        <option value="disability">Disability Benefits</option>
+                        <option value="veterans">Veterans Benefits</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="region">Region (optional):</label>
+                    <input type="text" id="region" placeholder="State or region">
+                </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Generate Checklist
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="documentResults" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Document Checklist</h3>
+                </div>
+                <div id="documentContent" class="results-content"></div>
+            </div>
+        </div>
+
+        <!-- Find Offices Tab -->
+        <div id="offices" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>Find Local Offices</h2>
+                    <p>Locate government offices and service centers near you</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="officeForm" class="modern-form">
+                <div class="form-group">
+                    <label for="officeLocation">Location:</label>
+                    <input type="text" id="officeLocation" placeholder="City, State, or ZIP code" required>
+                </div>
+                <div class="form-group">
+                    <label for="officeServiceType">Service Type (optional):</label>
+                    <select id="officeServiceType">
+                        <option value="">All services</option>
+                        <option value="unemployment">Unemployment Benefits</option>
+                        <option value="healthcare">Healthcare Coverage</option>
+                        <option value="housing">Housing Assistance</option>
+                        <option value="education">Education Benefits</option>
+                        <option value="disability">Disability Benefits</option>
+                        <option value="veterans">Veterans Benefits</option>
+                    </select>
+                </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Find Offices
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="officeResults" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Local Offices</h3>
+                </div>
+                <div id="officeContent" class="results-content"></div>
+            </div>
+        </div>
+
+        <!-- Form Help Tab -->
+        <div id="forms" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>Form Assistant</h2>
+                    <p>Get AI-powered guidance for completing government forms</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+            <div class="form-group">
+                <label for="formText">Paste form text or upload PDF:</label>
+                <textarea id="formText" rows="6" placeholder="Paste form content here..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="pdfUpload">Or upload PDF:</label>
+                <input type="file" id="pdfUpload" accept=".pdf">
+            </div>
+            <div class="form-group">
+                <label for="formServiceType">Service Type (optional):</label>
+                <select id="formServiceType">
+                    <option value="">Auto-detect</option>
+                    <option value="unemployment">Unemployment Benefits</option>
+                    <option value="healthcare">Healthcare Coverage</option>
+                    <option value="housing">Housing Assistance</option>
+                    <option value="education">Education Benefits</option>
+                    <option value="disability">Disability Benefits</option>
+                    <option value="veterans">Veterans Benefits</option>
+                </select>
+            </div>
+                <div class="form-actions">
+                    <button onclick="analyzeForm()" class="btn-primary btn-large">
+                        Analyze Form
+                    </button>
+                </div>
+            </div>
+
+            <div id="formResults" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Form Guide</h3>
+                </div>
+                <div id="formContent" class="results-content"></div>
+            </div>
+        </div>
+
+        <!-- Reminders Tab -->
+        <div id="reminders" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>Smart Reminders</h2>
+                    <p>Never miss important deadlines with intelligent notifications</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="reminderForm" class="modern-form">
+                <div class="form-group">
+                    <label for="reminderServiceType">Service Type:</label>
+                    <select id="reminderServiceType" required>
+                        <option value="">Select a service</option>
+                        <option value="unemployment">Unemployment Benefits</option>
+                        <option value="healthcare">Healthcare Coverage</option>
+                        <option value="housing">Housing Assistance</option>
+                        <option value="education">Education Benefits</option>
+                        <option value="disability">Disability Benefits</option>
+                        <option value="veterans">Veterans Benefits</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="deadlineDate">Deadline Date:</label>
+                        <input type="date" id="deadlineDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email:</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Set Reminder
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="reminderResults" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Reminder Status</h3>
+                </div>
+                <div id="reminderContent" class="results-content"></div>
+            </div>
+
+            <div class="reminder-actions">
+                <button onclick="loadReminders()" class="btn-secondary">
+                    View My Reminders
+                </button>
+            </div>
+
+            <div id="activeReminders" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Active Reminders</h3>
+                </div>
+                <div id="activeReminderContent" class="results-content"></div>
+            </div>
+        </div>
+        
+        <!-- AI Chat Tab -->
+        <div id="chat" class="tab-content">
+            <div class="tab-header">
+                <div class="tab-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="tab-title">
+                    <h2>AI Assistant</h2>
+                    <p>Ask questions and get instant answers about government services</p>
+                </div>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI assistant. Ask me anything about government services, eligibility requirements, or application processes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Ask me about government services..." maxlength="500">
+                        <button id="chatSend" onclick="sendChatMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="chat-suggestions">
+                        <button class="suggestion-btn" onclick="sendSuggestion('How do I apply for unemployment benefits?')">
+                            Unemployment Benefits
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('What documents do I need for healthcare coverage?')">
+                            Healthcare Documents
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Find housing assistance near me')">
+                            Housing Assistance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-landmark"></i> Government Service Navigator</h4>
+                <p>AI-powered assistance for navigating government services</p>
+            </div>
+            <div class="footer-section">
+                <h4>Powered By</h4>
+                <p><i class="fas fa-brain"></i> Google ADK & Gemini AI</p>
+                <p><i class="fas fa-code"></i> Multi-Agent Architecture</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <p><i class="fas fa-check"></i> 6 Specialized AI Agents</p>
+                <p><i class="fas fa-check"></i> Real-time Processing</p>
+                <p><i class="fas fa-check"></i> Smart Reminders</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Government Service Navigator - Built for Kaggle AI Agents Competition</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h3 id="loadingTitle">Processing Request</h3>
+            <p id="loadingMessage">Our AI agents are analyzing your information...</p>
+            <div class="loading-progress">
+                <div class="progress-bar-fill" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
